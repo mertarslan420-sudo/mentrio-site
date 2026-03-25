@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentrio | Kurumsal Çözümler</title>
+  <meta name="description" content="Mentrio - Distribütörlük, ithalat, tedarik ve büyüme stratejileri için modern kurumsal çözüm ortağınız." />
+  <style>
+    :root {
+      --bg: #020617;
+      --panel: rgba(255,255,255,0.06);
+      --panel-2: rgba(255,255,255,0.04);
+      --line: rgba(255,255,255,0.1);
+      --text: #ffffff;
+      --muted: #cbd5e1;
+      --soft: #94a3b8;
+      --cyan: #67e8f9;
+      --violet: #c4b5fd;
+      --green: #86efac;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 28px;
+      --radius-sm: 18px;
+      --container: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(34,211,238,.18), transparent 24%),
+        radial-gradient(circle at top left, rgba(168,85,247,.16), transparent 22%),
+        var(--bg);
+      color: var(--text);
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--container), calc(100% - 32px)); margin: 0 auto; }
+    .topbar { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: rgba(2,6,23,.65); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; }
+    .brand { font-size: 24px; font-weight: 800; letter-spacing: .08em; }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: 15px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-links a:hover { color: #fff; }
+    .hero { padding: 72px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center; }
+    .badge { display: inline-flex; padding: 10px 16px; border: 1px solid rgba(103,232,249,.26); background: rgba(103,232,249,.08); color: #cffafe; border-radius: 999px; font-size: 14px; margin-bottom: 18px; }
+    h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.05; margin: 0; letter-spacing: -0.03em; }
+    .accent { color: var(--cyan); }
+    .lead { margin-top: 22px; color: var(--muted); font-size: 18px; line-height: 1.8; max-width: 720px; }
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 18px; font-weight: 700; font-size: 15px; transition: .2s ease; border: 1px solid transparent; }
+    .btn-primary { background: #fff; color: #0f172a; box-shadow: var(--shadow); }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); color: #fff; }
+    .btn-secondary:hover { background: rgba(255,255,255,.1); }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
+    .panel-soft { background: linear-gradient(135deg, rgba(34,211,238,.1), rgba(168,85,247,.09)); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .status { padding: 9px 14px; border-radius: 999px; background: rgba(134,239,172,.1); color: #bbf7d0; border: 1px solid rgba(134,239,172,.18); font-size: 13px; font-weight: 700; }
+    .stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+    .stat-card { border-radius: 20px; background: rgba(2,6,23,.6); border: 1px solid rgba(255,255,255,.08); padding: 18px; }
+    .stat-value { color: var(--cyan); font-size: 30px; font-weight: 800; }
+    .stat-label { color: var(--soft); font-size: 14px; margin-top: 6px; }
+    section { padding: 76px 0; }
+    .section-head { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin-bottom: 34px; flex-wrap: wrap; }
+    .eyebrow { color: var(--cyan); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 8px; font-weight: 700; }
+    h2 { margin: 0; font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.03em; }
+    .section-copy { max-width: 650px; color: var(--muted); line-height: 1.8; }
+    .service-grid, .steps-grid, .why-grid { display: grid; gap: 20px; }
+    .service-grid { grid-template-columns: repeat(3,1fr); }
+    .steps-grid { grid-template-columns: repeat(2,1fr); }
+    .why-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+    .card { border-radius: var(--radius); background: var(--panel-2); border: 1px solid var(--line); padding: 24px; transition: .2s ease; }
+    .card:hover { transform: translateY(-4px); background: rgba(255,255,255,.07); border-color: rgba(103,232,249,.22); }
+    .icon { font-size: 38px; margin-bottom: 16px; }
+    .card h3 { margin: 0 0 12px; font-size: 24px; }
+    .card p, .step-text, .why-list div, .contact-box p { color: var(--muted); line-height: 1.8; margin: 0; }
+    .band { background: rgba(255,255,255,.04); border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); }
+    .step-card { border-radius: var(--radius); border: 1px solid var(--line); background: rgba(2,6,23,.52); padding: 22px; }
+    .step-no { width: 44px; height: 44px; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; background: rgba(103,232,249,.12); color: var(--cyan); font-weight: 800; margin-bottom: 14px; }
+    .why-list { display: grid; gap: 14px; margin-top: 18px; }
+    .why-list div { padding: 16px 18px; border-radius: 18px; border: 1px solid var(--line); background: rgba(2,6,23,.42); }
+    .contact-wrap { border-radius: 36px; border: 1px solid rgba(255,255,255,.1); background: linear-gradient(135deg, rgba(34,211,238,.12), rgba(168,85,247,.14)); padding: 28px; }
+    .contact-grid { display: grid; gap: 20px; grid-template-columns: 1fr .9fr; align-items: center; }
+    .contact-box { border-radius: 28px; border: 1px solid var(--line); background: rgba(2,6,23,.52); padding: 24px; }
+    .contact-item { margin-bottom: 18px; }
+    .contact-label { color: var(--soft); font-size: 14px; margin-bottom: 4px; }
+    .contact-value { font-size: 18px; font-weight: 700; }
+    footer { padding: 26px 0 40px; color: var(--soft); text-align: center; font-size: 14px; }
+    @media (max-width: 980px) {
+      .hero-grid, .service-grid, .steps-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav { align-items: flex-start; flex-direction: column; }
+      .nav-links { justify-content: flex-start; }
+      .hero { padding-top: 46px; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(var(--container), calc(100% - 22px)); }
+      section { padding: 60px 0; }
+      .panel, .panel-soft, .card, .step-card, .contact-box, .contact-wrap { padding: 18px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .lead { font-size: 16px; }
+      .btn { width: 100%; }
+      .cta-row { display: grid; grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">MENTRIO</div>
+      <nav class="nav-links">
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#surec">Süreç</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Güçlü tedarik, net operasyon, profesyonel satış altyapısı</div>
+          <h1>Markanızı ve ürünlerinizi <span class="accent">daha hızlı</span> büyütecek modern bir yapı.</h1>
+          <p class="lead">İthalat, distribütörlük ve ürün geliştirme süreçlerini tek çatı altında toplayan güçlü bir iş modeli sunuyoruz. Doğru ürün, doğru tedarikçi ve doğru satış stratejisiyle sürdürülebilir büyüme hedefliyoruz.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#iletisim">Teklif Al</a>
+            <a class="btn btn-secondary" href="#hizmetler">Hizmetleri İncele</a>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <div style="color: var(--soft); font-size: 14px;">Öne Çıkan Yapı</div>
+                <div style="font-size: 30px; font-weight: 800; margin-top: 6px;">Kurumsal Büyüme Paneli</div>
+              </div>
+              <div class="status">Aktif</div>
+            </div>
+            <div class="stats">
+              <div class="stat-card"><div class="stat-value">7/24</div><div class="stat-label">Operasyon Takibi</div></div>
+              <div class="stat-card"><div class="stat-value">%100</div><div class="stat-label">Şeffaf Süreç</div></div>
+              <div class="stat-card"><div class="stat-value">B2B</div><div class="stat-label">Satış Odağı</div></div>
+              <div class="stat-card"><div class="stat-value">Global</div><div class="stat-label">Tedarik Ağı</div></div>
+            </div>
+          </div>
+          <div style="height: 14px"></div>
+          <div class="panel-soft">
+            <div style="color: var(--muted); font-size: 14px;">Avantaj</div>
+            <div style="font-size: 26px; font-weight: 800; margin-top: 8px;">Tedarikten satış kanalına kadar uçtan uca yönetim</div>
+            <p style="margin-top: 12px; color: var(--muted); line-height: 1.8;">Tek bir noktadan iletişim, maliyet kontrolü, tedarikçi doğrulama ve satış planlamasıyla süreci hızlandırıyoruz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="hizmetler">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Hizmetler</div>
+            <h2>İşinizi büyütmek için tasarlanmış çözümler</h2>
+          </div>
+          <p class="section-copy">Gelişigüzel değil; veri, operasyon disiplini ve net ticari hedeflerle ilerleyen bir yapı kuruyoruz.</p>
+        </div>
+        <div class="service-grid">
+          <article class="card"><div class="icon">🏢</div><h3>Distribütörlük</h3><p>Markanız için Türkiye pazarında güçlü satış, operasyon ve kanal yönetimi altyapısı kuruyoruz.</p></article>
+          <article class="card"><div class="icon">📦</div><h3>İthalat & Tedarik</h3><p>Çin başta olmak üzere global tedarik ağından ürün seçimi, üretici iletişimi ve süreç takibi sağlıyoruz.</p></article>
+          <article class="card"><div class="icon">📈</div><h3>Büyüme Stratejisi</h3><p>Ürün konumlandırma, fiyatlandırma, marka yapılanması ve satış kanalı planlaması oluşturuyoruz.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="surec" class="band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow" style="color: var(--violet);">Süreç</div>
+            <h2>Nasıl çalışıyoruz?</h2>
+          </div>
+          <p class="section-copy">Süreci parçalamıyor, tek akış halinde yönetiyoruz. Böylece hem hız hem kontrol sağlanıyor.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card"><div class="step-no">1</div><div class="step-text">İhtiyaç analizi ve hedef pazar belirleme</div></div>
+          <div class="step-card"><div class="step-no">2</div><div class="step-text">Üretici / tedarikçi ön elemesi ve teklif toplama</div></div>
+          <div class="step-card"><div class="step-no">3</div><div class="step-text">Numune, kalite kontrol ve maliyet analizi</div></div>
+          <div class="step-card"><div class="step-no">4</div><div class="step-text">Marka, satış ve dağıtım planının devreye alınması</div></div>
+        </div>
+      </div>
+    </section>
+    <section id="hakkimizda">
+      <div class="container why-grid">
+        <div>
+          <div class="eyebrow">Hakkımızda</div>
+          <h2>Ticareti sadeleştirip büyümeyi hızlandırıyoruz</h2>
+          <p class="lead" style="margin-top: 18px; max-width: 100%;">Mentrio; ürün araştırması, tedarikçi iletişimi, maliyet yönetimi ve satış tarafını birlikte ele alan modern bir ticari yapı sunar. Hedefimiz yalnızca ürün getirmek değil, aynı zamanda sürdürülebilir ve ölçeklenebilir bir satış sistemi oluşturmaktır.</p>
+        </div>
+        <div class="panel-soft">
+          <div style="font-size: 28px; font-weight: 800;">Neden bizi tercih etmelisiniz?</div>
+          <div class="why-list">
+            <div>✓ Tedarikçi değerlendirme ve profesyonel iletişim</div>
+            <div>✓ Maliyet, lojistik ve operasyon tarafında görünür süreç</div>
+            <div>✓ Kurumsal görünüm ve güven veren marka sunumu</div>
+            <div>✓ Uzun vadeli büyümeye uygun stratejik yapı</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="iletisim">
+      <div class="container">
+        <div class="contact-wrap">
+          <div class="contact-grid">
+            <div>
+              <div class="eyebrow">İletişim</div>
+              <h2>Birlikte güçlü bir yapı kuralım</h2>
+              <p class="lead" style="margin-top: 14px;">Website içeriği, marka adı, renkler ve bölümler tamamen ihtiyacınıza göre düzenlenebilir.</p>
+            </div>
+            <div class="contact-box">
+              <div class="contact-item"><div class="contact-label">E-posta</div><div class="contact-value">info@mentrio.com</div></div>
+              <div class="contact-item"><div class="contact-label">Telefon</div><div class="contact-value">+90 (5xx) xxx xx xx</div></div>
+              <div class="contact-item"><div class="contact-label">Konum</div><div class="contact-value">İstanbul, Türkiye</div></div>
+              <a class="btn btn-primary" style="width:100%; margin-top: 6px;" href="mailto:info@mentrio.com">Hemen Başlayalım</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">© 2026 Mentrio. Tüm hakları saklıdır.</div></footer>
+</body>
+</html>
